@@ -25,22 +25,9 @@ The project is organized for public sharing as a clean benchmark reference:
 - Experiment management, result logging, and reproducible workflow design
 - Clear technical documentation for public-facing portfolio use
 
-## Benchmark Snapshot
+## Evaluation workflow
 
-The table below reflects the best-known runs recorded in this repo.
-
-| Area | Model / Run | AP0.5 | AP0.75 | AP0.5:0.95 | FPS | Notes |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| Detection | EfficientDet-D0-640-AdamW-lr2e4 | 44.4 | 31.2 | 27.9 | 20.9 | Best EfficientDet detector run recorded here |
-| Detection | YOLO11-img768-SGD | 40.3 | 29.6 | 26.6 | 62.9 | Historical baseline, kept for comparison |
-
-Tracking evaluation with StrongSORT on annotated CholecTrack20 frames:
-
-| Perspective | MOTA | IDF1 | Precision | Recall | Notes |
-| --- | ---: | ---: | ---: | ---: | --- |
-| visibility | 20.974 | 24.172 | 68.692 | 58.952 | Class-aware IoU >= 0.5 |
-| intracorporeal | 19.641 | 12.158 | 68.692 | 58.952 | Class-aware IoU >= 0.5 |
-| intraoperative | 19.314 | 6.298 | 68.692 | 58.952 | Class-aware IoU >= 0.5 |
+The benchmark evaluates detector training, detection quality, inference speed, and multi-object tracking across multiple perspectives. The original run summaries, configuration comparisons, and per-video evaluation artifacts remain in `benchmarks/`.
 
 ## Scope And Limitations
 
@@ -49,7 +36,7 @@ This benchmark should be read as a careful, real-world project result rather tha
 - Training time was bounded by the available project schedule.
 - Model search was limited to the detector families and parameter ranges that were practical to run end-to-end.
 - The reported results are therefore the strongest benchmark numbers reached within those constraints, not an unconstrained global optimum.
-- That makes the repo useful as a reproducible engineering benchmark, which is often exactly the kind of work recruiters want to see: clear problem framing, iteration, tradeoff management, and honest reporting.
+- The code and recorded evaluation artifacts provide a reproducible basis for inspecting the detector and tracking workflow.
 
 ## Repository Layout
 
@@ -145,7 +132,6 @@ The tracked benchmark summaries live under `benchmarks/`:
 
 - This repository does not include the dataset, checkpoints, or generated reports.
 - Benchmark numbers here are local experiment results and should be described as such in CVs, papers, or portfolios.
-- When presenting this work, emphasize the engineering process: data preparation, detector comparison, tracking integration, evaluation, and careful tradeoff selection under compute/time constraints.
 - The CholecTrack20 benchmark files are intentionally small so the repo stays readable and shareable.
 
 ## Citation
